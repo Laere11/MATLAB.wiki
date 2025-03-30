@@ -43,3 +43,66 @@ This reference chart provides details on the parameters used in the MATLAB simul
 | **Parameter Study - Lengths**      | `lengths`         | [10, 20]         | meters        | Array of pipe lengths used in a parameter study to evaluate the effect of pipe length on the gradient. |
 
 This chart should help you understand how each parameter is used in the simulation and allow you to experiment with different values to see their effects on the temperature distribution in your heat transfer model.
+
+
+When you run the simulation script using its default parameter values, here’s what happens and what outputs you can expect:
+
+Running the Simulation:
+
+Open MATLAB (or MATLAB Online).
+
+Navigate to the folder containing the script file (e.g., HeatTransferPipeSimulation.m).
+
+In the Command Window, type:
+
+matlab
+Copy
+HeatTransferPipeSimulation
+The script uses the default values defined at the beginning (e.g., pipe length L = 10 m, diameter D = 0.05 m, inlet temperature T_initial = 20 °C, cryogenic cooling temperature T_c = -80 °C, cooling fraction fractionCool = 0.3, etc.).
+
+Simulation Process:
+
+The script discretizes the pipe length into a number of nodes (default is N = 101) using a finite difference method.
+
+It sets up and solves a linear system based on the steady‑state heat conduction equation. The equation is modified in the section of the pipe that is subjected to cryogenic cooling (first 30% by default).
+
+The solution yields a temperature distribution along the pipe (stored in the variable T).
+
+Outputs and Graphs:
+
+Baseline Temperature Distribution Plot:
+
+Graph Details:
+A line plot of temperature vs. position along the pipe.
+
+X-Axis:
+Represents the pipe length (from 0 to 10 meters by default).
+
+Y-Axis:
+Represents the temperature (in °C). The plot will show a temperature drop in the cooled region and a more gradual change in the uncooled region.
+
+Usage:
+This graph gives you a clear view of the steady-state temperature profile along the pipe for the default setup.
+
+Parameter Study (Subplot Figure):
+
+Graph Details:
+A figure with subplots, each showing temperature distributions for different combinations of pipe diameters and lengths.
+
+Subplot Configuration:
+The script uses two different diameters (0.05 m and 0.1 m) and two different lengths (10 m and 20 m). Each subplot is titled with its corresponding diameter and length (for example, "D = 0.05 m, L = 10 m").
+
+Usage:
+This allows you to visually compare how changing the physical dimensions of the pipe affects the temperature gradient. You can see trends such as how a larger diameter might reduce the cooling effect (due to a smaller Biot number) or how an increased pipe length changes the overall temperature profile.
+
+Variable Outputs:
+
+The primary numerical output is the temperature distribution vector T computed by the simulation.
+
+Other intermediate variables (like the spatial grid x, discretization step dx, and system matrices A and b) are used internally. If you need to examine these, you can add commands such as disp(T) or simply type the variable name in the Command Window after running the script.
+
+In summary, by running the script with its default values, you will see two main figures:
+
+A single plot showing the temperature profile along a 10-meter pipe with 30% of it cooled.
+
+A figure with subplots comparing the effects of different pipe diameters and lengths on the temperature distribution.
