@@ -22,27 +22,24 @@ A subplot figure showing how changes in pipe diameter and length affect the temp
 Modify Parameters:
 You can adjust parameters such as L, D, k, h, and fractionCool at the beginning of the script to perform different simulations and study their effects on the temperature gradient.
 
-<html>
-<body>
-<!--StartFragment--><p data-start="0" data-end="213" class="">Below is a reference chart that details each of the key parameters used in the MATLAB simulation script. This chart explains what each variable represents, its default value, units, and its role in the simulation.</p>
-<div class="overflow-x-auto contain-inline-size">
-Parameter | MATLAB Variable | Default Value | Units | Description
--- | -- | -- | -- | --
-Pipe Length | L | 10 | meters | Total length of the pipe used in the simulation.
-Pipe Diameter | D | 0.05 | meters | Inner diameter of the pipe, important for calculating convective effects (used in Bi calculation).
-Thermal Conductivity | k | 0.1 | W/m·K | Conductivity of the liquid methane (or other fluid) inside the pipe (example value).
-Heat Transfer Coefficient | h | 50 | W/m²·K | Convective heat transfer coefficient in the cooled region, representing the cooling strength.
-Biot Number | Bi | 4h/(kD) | (dimensionless) | Ratio of conductive to convective heat transfer resistance; influences the cooling rate.
-Inlet Temperature | T_initial | 20 | °C | Temperature at the pipe inlet, serving as the boundary condition at x = 0.
-Cryogenic Cooling Temperature | T_c | -80 | °C | Temperature applied in the cooled region, representing the cryogenic environment.
-Cooling Fraction | fractionCool | 0.3 | (unitless) | Fraction of the pipe length that is subjected to cryogenic cooling (e.g., 0.3 = 30%).
-Discretization Nodes | N | 101 | (unitless) | Number of nodes used in the finite difference method for spatial discretization.
-Spatial Step Size | dx | L/(N-1) | meters | Distance between adjacent nodes along the pipe.
-Spatial Grid | x | linspace(0, L, N) | meters | Array of positions along the pipe where the temperature is computed.
-Parameter Study - Diameters | diameters | [0.05, 0.1] | meters | Array of pipe diameters used in a parameter study to examine the influence on the temperature profile.
-Parameter Study - Lengths | lengths | [10, 20] | meters | Array of pipe lengths used in a parameter study to evaluate the effect of pipe length on the gradient.
+# MATLAB Simulation Parameter Reference
 
-</div>
-<p data-start="3126" data-end="3340" class="">This chart should help you understand how each parameter is used in the simulation and allow you to experiment with different values to see their effects on the temperature distribution in your heat transfer model.</p><!--EndFragment-->
-</body>
-</html>
+This reference chart provides details on the parameters used in the MATLAB simulation script for heat transfer in a pipe.
+
+| Parameter                          | MATLAB Variable     | Default Value    | Units         | Description                                                                                   |
+|------------------------------------|---------------------|------------------|---------------|-----------------------------------------------------------------------------------------------|
+| **Pipe Length**                    | `L`               | 10               | meters        | Total length of the pipe used in the simulation.                                             |
+| **Pipe Diameter**                  | `D`               | 0.05             | meters        | Inner diameter of the pipe, important for calculating convective effects (used in Bi calculation). |
+| **Thermal Conductivity**           | `k`               | 0.1              | W/m·K         | Conductivity of the liquid methane (or other fluid) inside the pipe (example value).           |
+| **Heat Transfer Coefficient**      | `h`               | 50               | W/m²·K        | Convective heat transfer coefficient in the cooled region, representing the cooling strength.  |
+| **Biot Number**                    | `Bi`              | 4*h/(k*D)        | (dimensionless) | Ratio of conductive to convective heat transfer resistance; influences the cooling rate.       |
+| **Inlet Temperature**              | `T_initial`       | 20               | °C            | Temperature at the pipe inlet, serving as the boundary condition at x = 0.                     |
+| **Cryogenic Cooling Temperature**  | `T_c`             | -80              | °C            | Temperature applied in the cooled region, representing the cryogenic environment.             |
+| **Cooling Fraction**               | `fractionCool`    | 0.3              | (unitless)    | Fraction of the pipe length that is subjected to cryogenic cooling (e.g., 0.3 = 30%).           |
+| **Discretization Nodes**           | `N`               | 101              | (unitless)    | Number of nodes used in the finite difference method for spatial discretization.              |
+| **Spatial Step Size**              | `dx`              | L/(N-1)          | meters        | Distance between adjacent nodes along the pipe.                                               |
+| **Spatial Grid**                   | `x`               | linspace(0, L, N) | meters        | Array of positions along the pipe where the temperature is computed.                          |
+| **Parameter Study - Diameters**    | `diameters`       | [0.05, 0.1]      | meters        | Array of pipe diameters used in a parameter study to examine the influence on the temperature profile. |
+| **Parameter Study - Lengths**      | `lengths`         | [10, 20]         | meters        | Array of pipe lengths used in a parameter study to evaluate the effect of pipe length on the gradient. |
+
+This chart should help you understand how each parameter is used in the simulation and allow you to experiment with different values to see their effects on the temperature distribution in your heat transfer model.
